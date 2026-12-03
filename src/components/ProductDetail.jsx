@@ -147,7 +147,7 @@ export default function ProductDetail() {
                                                 <div  className="flex items-center gap-3 ">
                                                     <button
                                                         type="button"
-                                                        disabled={!currentCartItem || currentCartItem.quantity <= 1}
+                                                        disabled={!currentCartItem || currentCartItem?.quantity <= 1}
                                                         onClick={() => decreaseQuantity(isProductDetail)}
                                                         className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700"
                                                     >
@@ -160,35 +160,26 @@ export default function ProductDetail() {
 
                                                     <button
                                                         type="button"
-                                                        disabled={!currentCartItem || currentCartItem.quantity >= 5}
+                                                        disabled={!currentCartItem || currentCartItem?.quantity >= 5}
                                                         onClick={() => increaseQuantity(isProductDetail)}
                                                         className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-gray-300 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-700"
                                                     >
                                                         +
                                                     </button>
-                                                    {currentCartItem.quantity >= 5 && <div className='text-red-700 font-bold text-sm'>You are not allowed to add more then 5 items.</div>}
+                                                    {currentCartItem?.quantity >= 5 && <div className='text-red-700 font-bold text-sm'>You are not allowed to add more then 5 items.</div>}
                                                 </div>
                                                <div  className="flex items-center">
                                                  <button 
+                                                  onClick={() => addToCart(isProductDetail)}
                                                 className="disabled:bg-gray-300 disabled:text-gray-500 cursor-not-allowed cursor-pointer bg-blue-400 p-2  rounded text-sm font-bold text-white px-5"
-                                                disabled={currentCartItem.quantity >= 5}> Add to Cart </button></div>   
+                                                disabled={currentCartItem?.quantity >= 5}> Add to Cart </button></div>   
                                             </div>
                                         );
                                     })()}
-
-
                                 </>
                             )}
 
                         </div>
-
-
-                        {/* <div className="mt-6 sm:gap-4 sm:items-center sm:flex sm:mt-8">
-
-                            <button disabled={isProductDetail.stock === 0 && currentCartItem.quantity >= 5} onClick={() => addToCart(isProductDetail)} className={` ${isProductDetail.stock === 0 ? "disabled:bg-gray-300 disabled:text-gray-500" : ""}  cursor-pointer bg-blue-400 p-2  rounded text-sm font-bold text-white px-5`}>
-                                Add to Cart
-                            </button>
-                        </div> */}
                         <hr className="my-6 md:my-8 border-gray-200 dark:border-gray-800" />
                         <p className="mb-6 text-gray-500 dark:text-gray-400">
                             {isProductDetail.description
