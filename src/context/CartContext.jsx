@@ -20,16 +20,22 @@ export const CartProvider = ({ children }) => {
   console.log("discount Calculation",discountCalculation)
 
     const addToCart = (product) => {
-        const existingProduct = cart.find(
-            (item) => item.product.id === product.id
+       
+        const existingProduct = cart.find(            
+          (item) => item.product.id === product.id 
         );
+
+        if(existingProduct?.quantity >= 5) {
+            alert("You are not allowed to add more then 5 items") 
+            return          
+        }
    
         existingProduct
             ? setCart((prevCart) =>
                 prevCart.map((item) =>
                     item.product.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
                 )
-            ) : setCart(prevCart => [...prevCart, { product, quantity: 1 }]);
+            )  : setCart(prevCart => [...prevCart, { product, quantity: 1 }]) 
     }
 
 

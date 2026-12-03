@@ -172,7 +172,7 @@ export default function ProductDetail() {
                                                  <button 
                                                   onClick={() => addToCart(isProductDetail)}
                                                 className="disabled:bg-gray-300 disabled:text-gray-500 cursor-not-allowed cursor-pointer bg-blue-400 p-2  rounded text-sm font-bold text-white px-5"
-                                                disabled={currentCartItem?.quantity >= 5}> Add to Cart </button></div>   
+                                                 > Add to Cart </button></div>   
                                             </div>
                                         );
                                     })()}
