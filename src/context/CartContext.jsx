@@ -23,6 +23,7 @@ export const CartProvider = ({ children }) => {
         const existingProduct = cart.find(
             (item) => item.product.id === product.id
         );
+   
         existingProduct
             ? setCart((prevCart) =>
                 prevCart.map((item) =>
@@ -46,30 +47,41 @@ export const CartProvider = ({ children }) => {
 
     const increaseQuantity = (product) => {
         const manageQuantity = cart.find(
-            (item) => item.product.id === product.id && item.quantity >= 1
-        );
-        manageQuantity ? setCart((prevCart) =>
-            prevCart.map((item) =>
-                item.product.id === product.id && item.quantity >= 1 ? { ...item, quantity: item.quantity + 1 } : item
+            (item) => item.product.id === product.id          
+        ); 
+
+        
+        if (!manageQuantity) {
+        alert("Product not found");
+        return;
+    }
+
+        if(manageQuantity.quantity === 5)  {
+            alert("You are not allowed to add more then 5 items")
+            return
+        }
+
+        setCart((prevCart) =>
+            prevCart.map((item) =>              
+                item.product.id === product.id  ? { ...item, quantity: item.quantity + 1 } : item
             )
-        ) : alert("Product not found")
+        )
     }
 
 
-    const handleRemove = (product) => {
-        // debugger;
+    const handleRemove = (product) => {       
         const existingProduct = cart.find(
             (item) => item.product.id === product.id
         );
         existingProduct ? setCart((prevCart) =>
             prevCart.filter((item) => item.product.id !== product.id)
         ) : alert("Product was not found");
-        // console.log("Removed product:", product);
+       
     }
 
 
     useEffect(() => {
-        // console.log("Cart updated:", cart);
+       
     }, [cart]);
 
     return (
