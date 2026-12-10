@@ -1,16 +1,17 @@
 import React, { useEffect, useState, useContext } from 'react'
 import { CartContext } from '../context/CartContext';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 
 export default function ProductAPI() {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [selectedCategory, setSelectedCategory] = useState('all');
 
     const navigate = useNavigate();
 
-    const { addToCart, handleRemove, total } = useContext(CartContext);
+    const { addToCart } = useContext(CartContext);
 
     // console.log("Total Price", total)
     useEffect(() => {
@@ -35,11 +36,38 @@ export default function ProductAPI() {
 
     const handleDetail = (id) => {
         navigate(`/product-detail/${id}`)
-        // console.log("product detail id", id)
     }
+
+    const handleCategoryFilter = (category) => {      
+       setSelectedCategory(category);
+    }
+
+    const filteredProducts = selectedCategory === 'all'
+    ? products
+    : products.filter(
+        (product) => product.category === selectedCategory
+    );
 
     return (
         <div className="w-full max-w-[1360px] mx-auto mt-20">
+             <div className="flex flex-wrap gap-2 mb-4">
+                <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2" onClick={() => handleCategoryFilter('all')}>
+                    All
+                </button>
+                <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2" onClick={() => handleCategoryFilter('beauty')}>
+                    Beauty
+                </button>
+                <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2" onClick={() => handleCategoryFilter('fragrances')}>
+                    Fragrances
+                </button>
+                <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2" onClick={() => handleCategoryFilter('furniture')}>
+                    Furniture
+                </button>
+                 <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2" onClick={() => handleCategoryFilter('groceries')}>
+                    Groceries
+                </button>
+           
+             </div>
             <h2>Product Listing</h2>
 
             {loading && (
@@ -52,7 +80,8 @@ export default function ProductAPI() {
 
             {!loading && !error && (
                 <div className="grid grid-cols-1  sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-4 sm:px-4">
-                    {products.map((product) => (
+                   
+                    {filteredProducts.map((product) => (
                         <div key={product.id} className='border border-red-50 border-dashed p-4 rounded-lg shadow-md w-full'>
                             <p className="text-sm text-gray-500 font-bold capitalize">
                                 Category: {product.category}
