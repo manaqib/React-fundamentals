@@ -137,9 +137,8 @@ const currentItems = sortedProducts.slice(startIndex, endIndex);
 
             <div className='flex justify-between items-center mb-4 bg-gray-100 p-2 rounded'>
                 <h2>Product Listing</h2>
-                <div className='text-sm font-bold'>Showing {sortedProducts.length} products
-
-
+                <div className='text-sm font-bold'>
+                    Showing {currentItems.length} of {filteredProducts.length} products
                 </div>
 
             </div>
