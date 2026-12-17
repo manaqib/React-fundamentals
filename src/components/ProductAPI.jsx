@@ -12,7 +12,6 @@ export default function ProductAPI() {
     const [sortOrder, setSortOrder] = useState('default');
     const [currentPage, setCurrentPage] = useState(1);
 
-
     const productsPerPage = 6;
 
 
@@ -47,6 +46,7 @@ export default function ProductAPI() {
 
     const handleCategoryFilter = (category) => {
         setSelectedCategory(category);
+        setCurrentPage(1); // Reset to the first page when changing category
     }
 
 
@@ -60,12 +60,14 @@ export default function ProductAPI() {
     const startIndex = (currentPage - 1) * productsPerPage;
     const endIndex = startIndex + productsPerPage;
 
-    const currentItems = filteredProducts.slice(startIndex, endIndex);
 
-   const resetAll = () => {
+
+
+    const resetAll = () => {
         setSelectedCategory('all');
         setSearchTerm('');
         setSortOrder('default');
+        setCurrentPage(1);
     }
 
     const sortProducts = (products) => {
@@ -79,7 +81,9 @@ export default function ProductAPI() {
         }
     };
 
-    const sortedProducts = sortProducts(currentItems);
+   const sortedProducts = sortProducts(filteredProducts);
+
+const currentItems = sortedProducts.slice(startIndex, endIndex);
 
     return (
         <div className="w-full max-w-[1360px] mx-auto mt-20">
@@ -154,7 +158,7 @@ export default function ProductAPI() {
                     {sortedProducts.length === 0 ? (
                         <p className="w-full max-w-[1360px] mx-auto mt-20 text-center text-lg font-medium text-gray-900 dark:text-white">No products found.</p>
                     ) :
-                        sortedProducts.slice(0, 6).map((product) => (
+                        currentItems.map((product) => (
                             <div key={product.id} className='border border-red-50 border-dashed p-4 rounded-lg shadow-md w-full'>
                                 <p className="text-sm text-gray-500 font-bold capitalize">
                                     Category: {product.category}
