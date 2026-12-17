@@ -21,7 +21,6 @@ export default function ProductAPI() {
 
     const { addToCart } = useContext(CartContext);
 
-    // console.log("Total Price", total)
     useEffect(() => {
 
         async function getProducts() {
@@ -63,8 +62,7 @@ export default function ProductAPI() {
 
     const currentItems = filteredProducts.slice(startIndex, endIndex);
 
-    { console.log("filteredProducts", filteredProducts) }
-    const resetAll = () => {
+   const resetAll = () => {
         setSelectedCategory('all');
         setSearchTerm('');
         setSortOrder('default');
