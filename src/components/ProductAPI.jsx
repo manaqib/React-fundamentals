@@ -81,9 +81,9 @@ export default function ProductAPI() {
         }
     };
 
-   const sortedProducts = sortProducts(filteredProducts);
+    const sortedProducts = sortProducts(filteredProducts);
 
-const currentItems = sortedProducts.slice(startIndex, endIndex);
+    const currentItems = sortedProducts.slice(startIndex, endIndex);
 
     return (
         <div className="w-full max-w-[1360px] mx-auto mt-20">
@@ -204,6 +204,21 @@ const currentItems = sortedProducts.slice(startIndex, endIndex);
                     disabled={currentPage === 1}>
                     Previous Page
                 </button>
+
+
+                <div className="flex gap-1">
+                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                        <button
+                            key={page}
+                            onClick={() => setCurrentPage(page)}
+                            className={`px-3 py-1 border rounded ${currentPage === page ? "bg-blue-600 text-white" : "bg-white"
+                                }`}
+                        >
+                            {page}
+                        </button>
+                    ))}
+                </div>
+
                 <button
                     className="bg-blue-500 hover:bg-blue-700 text-white text-xs font-bold py-2 px-3 rounded mt-4 "
                     disabled={currentPage === totalPages}
