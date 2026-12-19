@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from 'react'
+import React, { useEffect, useState, useContext, useRef } from 'react'
 import { CartContext } from '../context/CartContext';
 import { Link, useNavigate } from 'react-router';
 
@@ -14,8 +14,7 @@ export default function ProductAPI() {
 
     const productsPerPage = 6;
 
-
-
+    const productListRef = useRef(null);
     const navigate = useNavigate();
 
     const { addToCart } = useContext(CartContext);
@@ -40,6 +39,13 @@ export default function ProductAPI() {
         getProducts();
     }, [])
 
+   useEffect(() => {
+    productListRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}, [currentPage]);
+
     const handleDetail = (id) => {
         navigate(`/product-detail/${id}`)
     }
@@ -54,6 +60,7 @@ export default function ProductAPI() {
         (selectedCategory === 'all' || product.category === selectedCategory) &&
         (product.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
             product.category.toLowerCase().includes(searchTerm.toLowerCase()))
+
     );
 
     const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
@@ -79,15 +86,18 @@ export default function ProductAPI() {
             default:
                 return products;
         }
+
     };
 
     const sortedProducts = sortProducts(filteredProducts);
 
     const currentItems = sortedProducts.slice(startIndex, endIndex);
 
+    { console.log("indexes", startIndex, endIndex) };
+
     return (
-        <div className="w-full max-w-[1360px] mx-auto mt-20">
-            <div className="flex flex-wrap gap-1 mb-4 justify-between items-center">
+        <div className="w-full max-w-[1360px] mx-auto mt-20" >
+            <div className="flex flex-wrap gap-1 mb-4 justify-between items-center pt-5 scroll-mt-24" ref={productListRef} >
                 <span>
                     <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold text-xs font-bold py-2 px-3 rounded rounded mr-2" onClick={() => handleCategoryFilter('all')}>
                         All
@@ -113,13 +123,20 @@ export default function ProductAPI() {
                         type="text"
                         placeholder="Search products..."
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            setCurrentPage(1);
+                        }}
                         className="w-full text-xs font-bold border border-gray-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                 </div>
                 <div className="flex items-center gap-2 text-xs font-bold">
                     <select
                         value={sortOrder}
-                        onChange={(e) => setSortOrder(e.target.value)}
+                        onChange={(e) => {
+                            setSortOrder(e.target.value);
+                            setCurrentPage(1);
+                        }
+                        }
                         className="border border border-gray-300 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
                     >
                         <option value="default" className="text-xs font-bold">
